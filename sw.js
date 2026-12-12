@@ -1,5 +1,5 @@
 // ガックマ Flick Reading：一度開いたら、次からはスマホに保存した版ですぐ開く（裏で新しい版を取りに行き、次に開いたときに切りかわる）
-const C='gakkuma-v1';
+const C='gakkuma-v2';
 const CORE=['./','index.html','manifest.webmanifest','icons/gk192.png','icons/gk512.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
